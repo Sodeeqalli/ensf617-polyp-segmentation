@@ -12,7 +12,6 @@ evaluate.py                   evaluation entry point
 slurm/                        TALC job scripts
 scripts/setup_talc_env.sh     TALC environment setup
 runs/                         training histories, test metrics, sample predictions
-report/results_summary.md     compact project summary
 report/generated/             report-ready tables and figures
 ```
 
