@@ -1,0 +1,10 @@
+albumentations>=1.4.10
+matplotlib>=3.8
+numpy>=1.26
+opencv-python-headless>=4.10
+PyYAML>=6.0
+scikit-image>=0.24
+segmentation-models-pytorch>=0.3.4
+timm>=1.0
+tqdm>=4.66
+

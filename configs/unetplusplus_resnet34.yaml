@@ -1,0 +1,28 @@
+experiment_name: unetplusplus_resnet34
+
+dataset:
+  root: data/raw/Kvasir-SEG
+  split_path: artifacts/splits/kvasir_seg_seed617_v15_t15.json
+  image_size: 384
+  val_fraction: 0.15
+  test_fraction: 0.15
+  seed: 617
+
+model:
+  arch: UnetPlusPlus
+  encoder_name: resnet34
+  encoder_weights: imagenet
+  in_channels: 3
+  classes: 1
+
+training:
+  epochs: 25
+  batch_size: 8
+  num_workers: 2
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  amp: true
+  output_dir: runs
+
+loss:
+  bce_weight: 0.5
