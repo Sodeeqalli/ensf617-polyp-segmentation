@@ -1,4 +1,5 @@
 # ENSF 617 Final Project
+# Group 14 - Sodeeq Alli, Peter Osaade, Zhanzhi Chen
 
 Comparative study of U-Net-based models for polyp segmentation on Kvasir-SEG.
 
