@@ -32,6 +32,7 @@ def main() -> None:
         config = load_config(config_path)
         dataset_cfg = config["dataset"]
         pairs = discover_pairs(dataset_cfg["root"])
+        # Rebuild the split exactly as training/evaluation would do it.
         split = create_or_load_split(
             pairs=pairs,
             val_fraction=dataset_cfg["val_fraction"],
@@ -44,6 +45,7 @@ def main() -> None:
             ",".join(sorted(pair.image_id for pair in split[split_name]))
             for split_name in ("train", "val", "test")
         )
+        # All three experiments should point to the same persisted partition.
         if seen_split_signature is None:
             seen_split_signature = split_signature
         elif split_signature != seen_split_signature:

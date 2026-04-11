@@ -142,6 +142,7 @@ def split_pairs(
 
     pair_list = list(pairs)
     rng = np.random.default_rng(seed)
+    # Shuffle once with a fixed seed so the split is reproducible before it is saved.
     indices = rng.permutation(len(pair_list))
 
     test_count = int(round(len(pair_list) * test_fraction))
@@ -233,6 +234,7 @@ def denormalize_image(image_tensor: torch.Tensor) -> np.ndarray:
 
 
 class KvasirSegDataset(Dataset[dict[str, torch.Tensor | str]]):
+    """Dataset that returns a transformed image, binary mask, and image id."""
     def __init__(self, pairs: list[ImageMaskPair], transform: A.Compose) -> None:
         self.pairs = pairs
         self.transform = transform
@@ -251,6 +253,7 @@ class KvasirSegDataset(Dataset[dict[str, torch.Tensor | str]]):
             raise FileNotFoundError(f"Could not read mask {pair.mask_path}")
 
         image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+        # Kvasir masks are stored as grayscale images; threshold them into {0, 1}.
         mask = (mask > 127).astype(np.float32)
 
         transformed = self.transform(image=image, mask=mask)

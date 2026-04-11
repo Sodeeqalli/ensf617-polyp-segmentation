@@ -8,6 +8,7 @@ def compute_segmentation_metrics(
     targets: torch.Tensor,
     threshold: float = 0.5,
 ) -> dict[str, float]:
+    """Compute dataset-facing binary segmentation metrics from raw logits."""
     predictions = (torch.sigmoid(logits) >= threshold).float()
     targets = targets.float()
 
@@ -29,4 +30,3 @@ def compute_segmentation_metrics(
         "precision": float(precision.item()),
         "recall": float(recall.item()),
     }
-

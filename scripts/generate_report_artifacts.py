@@ -52,6 +52,7 @@ def read_metrics(path: Path) -> dict[str, float]:
 
 
 def write_results_table(rows: list[dict[str, str | float]], output_dir: Path) -> None:
+    """Write the final test metrics in both CSV and Markdown form."""
     csv_path = output_dir / "model_comparison.csv"
     md_path = output_dir / "model_comparison.md"
 
@@ -72,6 +73,7 @@ def write_results_table(rows: list[dict[str, str | float]], output_dir: Path) ->
 
 
 def plot_training_curves(histories: dict[str, list[dict[str, str]]], output_dir: Path) -> None:
+    """Generate both wide and single-column versions for the report."""
     figure, axes = plt.subplots(1, 2, figsize=(13.5, 4.8))
 
     for experiment_name, label in EXPERIMENTS:
@@ -134,6 +136,7 @@ def plot_training_curves(histories: dict[str, list[dict[str, str]]], output_dir:
 
 
 def crop_visualization_panel(image_path: Path, panel_index: int) -> np.ndarray:
+    """Extract one panel from the saved 3-panel evaluation figure."""
     image = Image.open(image_path).convert("RGBA")
     panel_width = image.width // 3
     left = panel_index * panel_width
@@ -172,6 +175,7 @@ def build_qualitative_panels(runs_root: Path, output_dir: Path) -> None:
         ground_truth_panel = crop_visualization_panel(
             source_paths["unet_resnet34_scratch"], panel_index=1
         )
+        # The image and ground-truth panels are identical across runs, so one source is enough.
         prediction_panels = [
             crop_visualization_panel(source_paths[experiment_name], panel_index=2)
             for experiment_name, _ in EXPERIMENTS

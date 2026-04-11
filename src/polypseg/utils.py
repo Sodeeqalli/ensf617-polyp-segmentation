@@ -11,6 +11,7 @@ import torch
 
 
 def set_seed(seed: int) -> None:
+    """Seed Python, NumPy, and PyTorch for more reproducible runs."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -30,6 +31,7 @@ def save_json(path: str | Path, payload: dict) -> None:
 
 
 def append_history_row(path: str | Path, row: dict[str, float | int]) -> None:
+    """Append one epoch summary to the CSV history file."""
     file_path = Path(path)
     file_exists = file_path.exists()
     with file_path.open("a", newline="", encoding="utf-8") as handle:

@@ -42,6 +42,7 @@ def save_visualizations(
     image_ids: list[str],
     output_dir: Path,
 ) -> None:
+    """Save side-by-side qualitative panels for a small subset of test images."""
     probabilities = torch.sigmoid(logits)
     predictions = (probabilities >= 0.5).float()
 
@@ -74,10 +75,12 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     requested_config = load_config(args.config)
     checkpoint = torch.load(args.checkpoint, map_location=device)
+    # Prefer the config stored inside the checkpoint so evaluation matches training exactly.
     checkpoint_config = checkpoint.get("config", requested_config)
     checkpoint_config.setdefault("dataset", {})
     checkpoint_config["dataset"].setdefault("split_path", requested_config["dataset"]["split_path"])
 
+    # Fail early if the user accidentally mixes a checkpoint with the wrong config file.
     if checkpoint_config["experiment_name"] != requested_config["experiment_name"]:
         raise ValueError("The checkpoint experiment name does not match the provided config.")
     if checkpoint_config["model"] != requested_config["model"]:
@@ -136,6 +139,7 @@ def main() -> None:
             sample_count += batch_size
 
             if visualizations_remaining > 0:
+                # Save only the first few examples to keep the report artifacts manageable.
                 count = min(visualizations_remaining, batch_size)
                 save_visualizations(
                     images=images[:count],

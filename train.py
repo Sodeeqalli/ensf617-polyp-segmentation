@@ -36,9 +36,11 @@ def run_epoch(
     optimizer: torch.optim.Optimizer | None = None,
     amp: bool = False,
 ) -> dict[str, float]:
+    """Run one full pass over a loader and return average loss/metrics."""
     is_training = optimizer is not None
     model.train(is_training)
 
+    # AMP is only enabled on CUDA; on CPU this becomes a no-op.
     scaler = torch.amp.GradScaler(device="cuda", enabled=amp and device.type == "cuda")
 
     totals = {"loss": 0.0, "dice": 0.0, "iou": 0.0, "precision": 0.0, "recall": 0.0}
@@ -102,6 +104,7 @@ def main() -> None:
     save_json(run_dir / "resolved_config.json", config)
 
     pairs = discover_pairs(dataset_cfg["root"])
+    # Every experiment reuses the same saved split so model comparisons stay fair.
     split = create_or_load_split(
         pairs=pairs,
         val_fraction=dataset_cfg["val_fraction"],

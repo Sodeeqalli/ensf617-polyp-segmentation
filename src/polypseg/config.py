@@ -7,6 +7,6 @@ import yaml
 
 
 def load_config(path: str | Path) -> dict[str, Any]:
+    """Load a YAML experiment config into a plain Python dictionary."""
     with Path(path).open("r", encoding="utf-8") as handle:
         return yaml.safe_load(handle)
-
