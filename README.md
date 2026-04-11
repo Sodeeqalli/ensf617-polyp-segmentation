@@ -54,6 +54,8 @@ python train.py --config configs/unetplusplus_resnet34.yaml
 
 ## Evaluate
 
+After training, evaluate with the checkpoint saved in the matching run directory. Example:
+
 ```bash
 python evaluate.py \
   --config configs/unet_resnet34.yaml \
