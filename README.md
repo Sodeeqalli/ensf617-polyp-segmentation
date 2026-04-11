@@ -13,6 +13,7 @@ slurm/                        TALC job scripts
 scripts/setup_talc_env.sh     TALC environment setup
 runs/                         training histories, test metrics, sample predictions
 report/generated/             report-ready tables and figures
+report/final_report.pdf       submitted final report PDF
 ```
 
 ## Dataset
@@ -35,6 +36,7 @@ Install PyTorch separately for your machine, then:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
+pip install torch torchvision
 pip install -r requirements.txt
 ```
 
@@ -90,4 +92,5 @@ report/generated/model_comparison.md
 report/generated/training_curves_column.png
 report/generated/qualitative_main_comparison.png
 report/generated/qualitative_boundary_zoom.png
+report/final_report.pdf
 ```
